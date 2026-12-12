@@ -46,7 +46,7 @@
   "type": "module",
   "dependencies": {
     "@modelcontextprotocol/node": "2.1.2",
-    "@modelcontextprotocol/server": "2.4.0",
+    "@modelcontextprotocol/server": "2.5.0",
     "axios": "^1.13.0",
     "cors": "^2.8.6",
     "express": "^5.1.0",
