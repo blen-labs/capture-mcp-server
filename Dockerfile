@@ -4,7 +4,7 @@
 # to start without auth: set MCP_REQUIRE_OAUTH=true, OAUTH_TOKEN_SECRET and MCP_PUBLIC_BASE_URL.
 
 # Base images are pinned by digest; Dependabot (docker ecosystem) proposes digest bumps.
-FROM node:26-trixie-slim@sha256:e6bedef217677b276c591795e169840edd9096dbf13f29df8ef8d1856b8820bc AS build
+FROM node:26-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS build
 WORKDIR /app
 # Node 25+ no longer bundles corepack; install the pnpm that package.json "packageManager" pins.
 RUN npm install -g --ignore-scripts pnpm@12.21.0
@@ -18,7 +18,7 @@ RUN pnpm build && pnpm prune --prod
 
 # ---- Docs: the documentation site (site/, Astro Starlight), served at /docs ---------------
 # Its own pnpm root and lockfile. The build reads docs/sdk-reference.md and examples/*.json.
-FROM node:26-trixie-slim@sha256:e6bedef217677b276c591795e169840edd9096dbf13f29df8ef8d1856b8820bc AS docs
+FROM node:26-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS docs
 WORKDIR /repo
 RUN npm install -g --ignore-scripts pnpm@12.21.0
 COPY site/package.json site/pnpm-lock.yaml site/pnpm-workspace.yaml ./site/
@@ -28,7 +28,7 @@ COPY docs/sdk-reference.md ./docs/
 COPY examples ./examples
 RUN cd site && pnpm build
 
-FROM node:26-trixie-slim@sha256:e6bedef217677b276c591795e169840edd9096dbf13f29df8ef8d1856b8820bc AS runtime
+FROM node:26-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS runtime
 RUN apt-get update \
   && apt-get install -y --no-install-recommends dumb-init \
   && rm -rf /var/lib/apt/lists/*
